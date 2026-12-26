@@ -1,31 +1,22 @@
 command_viewer_command:
     type: command
+    debug: false
     name: cmdray
     description: 커맨드 블록 내용 보기를 켜고 끕니다.
-    usage: /cmdray (on/off)
+    usage: /cmdray
     script:
-    - if <context.source_type> != player:
+    - if !<player.exists>:
         - narrate "<red>플레이어만 사용할 수 있는 명령어입니다."
         - stop
     - if !<player.is_op>:
         - narrate "<red>OP만 사용할 수 있는 명령어입니다."
         - stop
-    - if <context.args.is_empty>:
-        - if <player.has_flag[command_viewer]>:
-            - define mode off
-        - else:
-            - define mode on
+    - if <player.has_flag[command_viewer]>:
+        - flag <player> command_viewer:!
+        - narrate "<red>커맨드 블록 보기를 껐습니다."
     - else:
-        - define mode <context.args.first>
-    - choose <[mode]>:
-        - case on:
-            - flag <player> command_viewer
-            - narrate "<green>커맨드 블록 보기를 켰습니다."
-        - case off:
-            - flag <player> command_viewer:!
-            - narrate "<red>커맨드 블록 보기를 껐습니다."
-        - default:
-            - narrate "<red>사용법: /cmdray (on/off)"
+        - flag <player> command_viewer
+        - narrate "<green>커맨드 블록 보기를 켰습니다."
 
 command_viewer_world:
     type: world
